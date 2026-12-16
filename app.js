@@ -432,8 +432,8 @@ const BEATS = [
   // 15 — La convulsión
   async function convulsion() {
     el('<div class="full" style="background:radial-gradient(circle,#3a0010,#000)"></div>');
-    const holder = el('<div class="full"></div>');
-    const w = worm(760, 140, 820, 'sick', 'wiggle');
+    const holder = el('<div class="full" style="z-index:45;pointer-events:none"></div>');
+    const w = worm(700, 230, 820, 'sick', 'wiggle');
     holder.appendChild(w);
     holder.classList.add('shake');
     el('<div class="scanlines"></div>');
@@ -442,12 +442,13 @@ const BEATS = [
     every(260, () => {
       const t = texts[i++ % 2];
       const withBeer = t.includes('CERVEZA') && Math.random() < .4;
-      el(`<div class="errwin" style="left:${rnd(-80, 1400)}px;top:${rnd(-20, 900)}px"><div class="eb">GODWORM.exe <i>✕</i></div><div class="ebody"><span class="w">${t.includes('CERVEZA') ? '🍺' : '✨'}</span>${t.replace('⚠️ ', '')}</div>${withBeer ? `<img src="${IMG.beer}" style="width:100%;height:160px;object-fit:cover;display:block">` : ''}</div>`);
+      const old = S.querySelectorAll('.errwin.small'); if (old.length > 22) old[0].remove();
+      el(`<div class="errwin small" style="left:${rnd(-80, 1400)}px;top:${rnd(-20, 900)}px"><div class="eb">GODWORM.exe <i>✕</i></div><div class="ebody"><span class="w">${t.includes('CERVEZA') ? '🍺' : '✨'}</span>${t.replace('⚠️ ', '')}</div>${withBeer ? `<img src="${IMG.beer}" style="width:100%;height:160px;object-fit:cover;display:block">` : ''}</div>`);
       sfx.error(); if (Math.random() < .5) sfx.glitch();
       if (Math.random() < .3) { S.classList.add('glitchy'); setTimeout(() => S.classList.remove('glitchy'), 300); }
     });
     await sleep(5200);
-    const big = el(`<div class="errwin" style="left:260px;top:330px;width:1400px;z-index:55;transform:scale(1.05)"><div class="eb" style="height:56px;font-size:28px">GODWORM.exe — ERROR CRÍTICO <i>✕</i></div><div class="ebody" style="font-size:72px;padding:50px 40px;justify-content:center;text-align:center;line-height:1.15">🍺 DEMASIADA CERVEZA<br>✨ DEMASIADA VIBRA</div></div>`);
+    const big = el(`<div class="errwin" style="left:260px;top:40px;width:1400px;z-index:55"><div class="eb" style="height:56px;font-size:28px">GODWORM.exe — ERROR CRÍTICO <i>✕</i></div><div class="ebody" style="font-size:64px;padding:34px 40px;justify-content:center;text-align:center;line-height:1.15">🍺 DEMASIADA CERVEZA<br>✨ DEMASIADA VIBRA</div></div>`);
     sfx.boom();
   },
 
